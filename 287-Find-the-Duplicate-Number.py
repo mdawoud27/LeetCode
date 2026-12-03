@@ -1,10 +1,18 @@
 class Solution:
     def findDuplicate(self, nums: list[int]) -> int:
-        my_dict = {}
+        slow = fast = nums[0]
 
-        for num in nums:
-            my_dict[num] = my_dict.get(num, 0) + 1
+        while True:
+            slow = nums[slow]
+            fast = nums[nums[fast]]
 
-            if my_dict[num] > 1:
-                return num
-        return -1
+            if slow == fast:
+                break
+        
+        slow = nums[0]
+        while slow != fast:
+            slow = nums[slow]
+            fast = nums[fast]
+
+        return slow
+        
