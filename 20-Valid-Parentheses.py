@@ -17,6 +17,6 @@ class Solution:
                 else:
                     return False
 
-        return len(stack) == 0
+        return not stack
 
         
