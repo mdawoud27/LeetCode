@@ -1,5 +1,8 @@
 class Solution:
     def merge(self, intervals: list[list[int]]) -> list[list[int]]:
+        if not intervals:
+            return []
+
         intervals.sort(key=lambda x: x[0])
         # print(intervals)
         result = []
@@ -7,9 +10,7 @@ class Solution:
         start = intervals[0][0]
         end = intervals[0][1]
 
-        for i in range(1, len(intervals)):
-            interval = intervals[i]
-
+        for interval in intervals[1:]:
             if interval[0] <= end:
                 end = max(end, interval[1])
             else:
